@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fangqingsong.mapper.EmotionWarningMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.fangqingsong.entity.EmotionWarning">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="content" property="content" />
+        <result column="emotion_type" property="emotionType" />
+        <result column="warning_level" property="warningLevel" />
+        <result column="is_processed" property="isProcessed" />
+        <result column="process_remark" property="processRemark" />
+        <result column="create_time" property="createTime" />
+        <result column="process_time" property="processTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_id, content, emotion_type, warning_level, is_processed, process_remark, create_time, process_time
+    </sql>
+
+</mapper>

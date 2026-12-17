@@ -1,0 +1,160 @@
+{
+    "pages" : [
+        //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+        {
+            //首页
+            "path" : "pages/index/index"
+        },
+        //公告
+        {
+            "path" : "pages/gongGao/gongGao"
+        },
+        //海丝游
+        {
+            "path" : "pages/navigation-game/index"
+        },
+        {
+            "path" : "pages/navigation-game/QuestionQuiz"
+        },
+        {
+            "path" : "pages/navigation-game/RouteMap"
+        },
+        {
+            "path" : "pages/qiFu/qiFu"
+        },
+        {
+            "path" : "pages/fortune/fortune"
+        },
+        {
+            "path" : "pages/woDe/woDe"
+        },
+        {
+            "path" : "pages/login/login"
+        },
+        // 注册页
+        {
+            "path" : "pages/register/register"
+        },
+        //搜索页
+        {
+            "path" : "pages/search/search"
+        },
+        //日历页
+        {
+            "path" : "pages/riLi/riLi"
+        },
+        //生日页
+        {
+            "path" : "pages/birthday/birthday"
+        },
+        //优惠券页
+        {
+            "path" : "pages/coupons/coupons"
+        },
+        //天气页
+        {
+            "path" : "pages/weather/weather"
+        },
+        //班车时刻表页
+        {
+            "path" : "pages/bus/bus"
+        },
+        //心理小问答页
+        {
+            "path" : "pages/wenDa/wenDa"
+        },
+        //折线图页
+        {
+            "path" : "pages/chart/chart"
+        },
+        //漫步
+        {
+            "path" : "pages/walking/walking"
+        },
+        {
+            "path" : "pages/calorie/calorie",
+            "style" : {}
+        },
+		{
+		    "path" : "pages/map/map",
+		    "style" : {}
+		},
+		{
+			"path" : "pages/emotionDate/emotionDate",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/music/music",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/qiandao/qiandao",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/records/records",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		}
+    ],
+    "globalStyle" : {
+        "navigationBarBackgroundColor" : "#ffffff",
+        "navigationBarTextStyle" : "black",
+        "navigationBarTitleText" : " ",
+        "backgroundColor" : "#ffffff"
+    },
+   "tabBar": {
+     "color": "#B3A47D",
+     "selectedColor": "#E6C45E",
+     "backgroundColor": "#FFFDF5",
+     "borderStyle": "white",
+     "height": "80rpx",
+     "list": [
+       {
+         "pagePath": "pages/index/index",
+         "text": "首页",
+         "iconPath": "static/images/index.png",
+         "selectedIconPath": "/static/images/index.png"
+       },
+       // {
+       //   "pagePath": "pages/qiFu/qiFu",
+       //   "text": "校园生活",
+       //   "iconPath": "/static/images/life.png",
+       //   "selectedIconPath": "static/images/life.png"
+       // },
+       {
+         "pagePath": "pages/woDe/woDe",
+         "text": "我的",
+         "iconPath": "static/images/my.png",
+         "selectedIconPath": "/static/images/my.png"
+       }
+     ]
+   },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue"
+    }
+  },
+	"condition" : { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [
+			{
+				"name": "", //模式名称
+				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}
+		]
+	}
+}

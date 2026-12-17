@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fangqingsong.mapper.EmotionWarningMapper">
+
+    <!-- 插入消极情绪警告记录 -->
+    <insert id="insertWarning" parameterType="map" useGeneratedKeys="true" keyProperty="params.id">
+        INSERT INTO emotion_warning (
+            user_id,
+            content,
+            emotion_type,
+            warning_level,
+            is_processed,
+            create_time
+        ) VALUES (
+            #{params.userId},
+            #{params.content},
+            #{params.emotionType},
+            #{params.warningLevel},
+            0,
+            NOW()
+        )
+    </insert>
+
+    <!-- 查询未处理的警告列表 -->
+    <select id="selectUnprocessed" resultType="map">
+        SELECT 
+            ew.id,
+            ew.user_id,
+            u.real_name,
+            u.avatar,
+            ew.content,
+            ew.emotion_type,
+            ew.warning_level,
+            ew.create_time
+        FROM emotion_warning ew
+        LEFT JOIN user u ON ew.user_id = u.id
+        WHERE ew.is_processed = 0
+        <if test="params != null and params.warningLevel != null and params.warningLevel != ''">
+            AND ew.warning_level = #{params.warningLevel}
+        </if>
+        ORDER BY 
+            CASE ew.warning_level
+                WHEN 'high' THEN 1
+                WHEN 'medium' THEN 2
+                WHEN 'low' THEN 3
+                ELSE 4
+            END,
+            ew.create_time DESC
+    </select>
+
+    <!-- 根据用户 ID 查询所有警告记录 -->
+    <select id="selectByUserId" resultType="map">
+        SELECT 
+            id,
+            content,
+            emotion_type,
+            warning_level,
+            is_processed,
+            processor_remark,
+            create_time
+        FROM emotion_warning
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 更新为已处理状态 -->
+    <update id="updateProcessed">
+        UPDATE emotion_warning
+        SET 
+            is_processed = 1,
+            processor_remark = #{params.remark},
+            update_time = NOW()
+        WHERE id = #{params.id}
+    </update>
+
+    <!-- 统计各等级的未处理数量 -->
+    <select id="countByLevel" resultType="map">
+        SELECT 
+            COALESCE(SUM(CASE WHEN warning_level = 'high' THEN 1 ELSE 0 END), 0) AS high_count,
+            COALESCE(SUM(CASE WHEN warning_level = 'medium' THEN 1 ELSE 0 END), 0) AS medium_count,
+            COALESCE(SUM(CASE WHEN warning_level = 'low' THEN 1 ELSE 0 END), 0) AS low_count
+        FROM emotion_warning
+        WHERE is_processed = 0
+    </select>
+
+    <!-- 统计总未处理数 -->
+    <select id="countUnprocessed" resultType="int">
+        SELECT COUNT(*)
+        FROM emotion_warning
+        WHERE is_processed = 0
+    </select>
+
+</mapper>
